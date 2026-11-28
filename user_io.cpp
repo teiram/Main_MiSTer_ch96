@@ -424,6 +424,25 @@ void user_io_set_rf_leds(int yellow_on, int blue_on)
 	ch96_rf_led_state = (yellow_on ? 0x02 : 0) | (blue_on ? 0x08 : 0);
 	ch96_leds_send();
 }
+
+// The template PWM accepts frequency in 10 Hz steps and duty in 10% steps.
+// Round to the nearest supported step after applying the cfg parser bounds.
+static uint8_t ch96_fan_step(uint8_t value, uint8_t min, uint8_t max)
+{
+	if (value < min) return min;
+	if (value > max) return max;
+
+	value = ((value + 5) / 10) * 10;
+	return (value > max) ? max : value;
+}
+
+void user_io_set_fan_pwm(uint8_t freq_hz, uint8_t duty_pct)
+{
+	freq_hz  = ch96_fan_step(freq_hz,  10, 100);
+	duty_pct = ch96_fan_step(duty_pct, 10,  90);
+
+	spi_uio_cmd16(UIO_SET_FANPWM, ((uint16_t)freq_hz << 8) | duty_pct);
+}
 #endif
 
 static void set_emu_mode(int mode)
@@ -1300,6 +1319,9 @@ void user_io_init(const char *path, const char *xml)
 
 	cfg_parse();
 	cfg_print();
+#ifdef CHAMELEON96
+	user_io_set_fan_pwm(cfg.ch96_fan_freq, cfg.ch96_fan_duty);
+#endif
 	while (cfg.waitmount[0] && !is_menu())
 	{
 		printf("> > > wait for %s mount < < <\n", cfg.waitmount);

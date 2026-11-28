@@ -147,6 +147,8 @@ static const ini_var_t ini_vars[] =
 	{ "XBE2_SHIFT", (void*)(&(cfg.xbe2_shift)), UINT16, 0, 0x22F },
 	{ "SPD_QUIRK", (void*)(&(cfg.spd_quirk)), UINT8, 0, 3 },
 	{ "HDMI_OFF", (void*)(&(cfg.hdmi_off)), UINT16, 0, 1440 },
+	{ "CH96_FAN_FREQ", (void*)(&(cfg.ch96_fan_freq)), UINT8, 10, 100 },
+	{ "CH96_FAN_DUTY", (void*)(&(cfg.ch96_fan_duty)), UINT8, 10, 90 },
 	{ "KEYBOARD_AS_JOYSTICK", (void*)(cfg.keyboard_as_joystick), HEX32ARR, 0, 0xFFFFFFFF },
 	{ "SANITY_CHECK", (void *)(&(cfg.sanity_check)), UINT8, 0, 1 },
 };
@@ -603,6 +605,8 @@ void cfg_parse()
 	cfg.rumble = 1;
 	cfg.dpad_threshold = 50;
 	cfg.wheel_force = 50;
+	cfg.ch96_fan_freq = 50;
+	cfg.ch96_fan_duty = 50;
 	cfg.dvi_mode = 2;
 	cfg.lookahead = 1;
 	cfg.hdmi_cec_input_mode = 1;

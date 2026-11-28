@@ -78,6 +78,7 @@
 #define UIO_HDMI_INT    0x44
 #define UIO_GET_FFB     0x45  // get force feedback request from core (player in bits 15:8)
 #define UIO_ATRIG       0x46
+#define UIO_SET_FANPWM  0x47  // Ch96 fan PWM: [15:8]=Hz, [7:0]=duty percent
 
 // codes as used by 8bit for file loading from OSD
 #define FIO_FILE_TX     0x53
@@ -215,6 +216,7 @@ int user_io_get_kbdemu();
 uint32_t user_io_get_uart_mode();
 
 void user_io_set_rf_leds(int yellow_on, int blue_on);
+void user_io_set_fan_pwm(uint8_t freq_hz, uint8_t duty_pct);
 
 uint32_t user_io_get_activity_seq();
 void user_io_mouse(unsigned char b, int16_t x, int16_t y, int16_t w);
